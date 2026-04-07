@@ -5,86 +5,163 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Muskan Amin | Portfolio</title>
+    <title>Muskan Amin - Portfolio</title>
+    <!-- Tailwind CSS v3 CDN -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap"
         rel="stylesheet" />
-    <script id="tailwind-config">
+    <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        primary: "#8B5CF6",
-                        "primary-dim": "#7C3AED",
-                        "on-primary": "#ffffff",
-                        background: "#FDFCFE",
-                        surface: "#FFFFFF",
-                        "surface-variant": "#F3F0FF",
-                        "on-background": "#1F1D2B",
-                        "on-surface-variant": "#6B7280",
-                        outline: "#E5E7EB"
+                        'dark-bg': '#05070A',
+                        'neon-cyan': '#00D2FF',
+                        'neon-purple': '#A855F7',
+                        'card-bg': '#0A111F',
                     },
                     fontFamily: {
-                        headline: ["Manrope", "sans-serif"],
-                        body: ["Manrope", "sans-serif"]
+                        sans: ['Inter', 'sans-serif'],
                     },
-                    borderRadius: {
-                        DEFAULT: "0.5rem",
-                        "2xl": "1rem",
-                        "3xl": "1.5rem"
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                },
-            },
+                }
+            }
         }
     </script>
-    <style>
+    <style data-purpose="custom-animations">
+        @keyframes rotate-border {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fade-out {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink-cursor {
+            50% {
+                border-color: transparent
+            }
+        }
+
+        .typing-effect {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #00D2FF;
+            animation: typing 2s steps(20) forwards, blink-cursor 0.8s step-end infinite;
+            width: 0;
+            animation-fill-mode: forwards;
+        }
+
+
         body {
-            font-family: 'Manrope', sans-serif;
-            background-color: #FDFCFE;
-            color: #1F1D2B;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 0%, #0f2744 0%, #0a1628 30%, #050a14 60%, #020408 100%);
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
         }
 
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        .neon-border-rotate::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: conic-gradient(from 0deg, transparent, #00D2FF, transparent, #A855F7, transparent);
+            border-radius: 50%;
+            animation: rotate-border 3s linear infinite;
         }
 
-        .hero-gradient {
-            background: radial-gradient(circle at top right, #F3F0FF 0%, transparent 50%);
+        .glow-hover {
+            transition: all 0.3s ease;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+            border-color: rgba(0, 210, 255, 0.6);
         }
 
-        ::-webkit-scrollbar-track {
-            background: #F3F0FF;
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.9);
         }
 
-        ::-webkit-scrollbar-thumb {
-            background: #D1D5DB;
-            border-radius: 10px;
+        /* Navbar top/bottom lines on hover container */
+        nav.group-navbar::before,
+        nav.group-navbar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00D2FF, transparent);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 60;
         }
 
-        ::-webkit-scrollbar-thumb:hover {
-            background: #8B5CF6;
+        nav.group-navbar::before {
+            top: 0;
         }
 
-        /* Intersection Observer Animation Class */
+        nav.group-navbar::after {
+            bottom: 0;
+        }
+
+        nav.group-navbar:hover::before,
+        nav.group-navbar:hover::after {
+            transform: scaleX(1);
+        }
+
+        nav.group-navbar .nav-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #00D2FF 50%, transparent 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        nav.group-navbar:hover .nav-line {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+
+        #splash-screen {
+            animation: fade-out 0.5s ease-in 2.5s forwards;
+        }
+
+        /* Scroll Animations classes */
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(30px);
             transition: all 0.8s ease-out;
         }
 
@@ -92,419 +169,574 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Hero section load animation - starts hidden, animates in on page load */
+        .hero-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .slide-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .slide-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-in-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .progress-bar {
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 0, 0.2, 1);
+        }
+
+        .hero-text-instant {
+            transition: opacity 0.3s ease;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            color: #00D2FF;
+            animation: blink 1s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 
-<body class="selection:bg-primary/20">
-    <!-- Header -->
-    <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md">
-        <nav class="flex justify-between items-center px-6 py-5 max-w-6xl mx-auto">
-            <a class="text-xl font-extrabold tracking-tighter text-primary" href="#home">M.A.</a>
-            <div class="hidden md:flex gap-8 items-center text-sm font-semibold text-gray-600">
-                <a class="hover:text-primary transition-colors" href="#about">About</a>
-                <a class="hover:text-primary transition-colors" href="#skills">Skills</a>
-                <a class="hover:text-primary transition-colors" href="#projects">Projects</a>
-                <a class="hover:text-primary transition-colors" href="#uiux">UX/UI</a>
-                <a class="hover:text-primary transition-colors" href="#journey">Experience</a>
-                <a class="hover:text-primary transition-colors" href="#contact">Contact</a>
-                <button class="material-symbols-outlined text-gray-400 text-xl" data-icon="settings">settings</button>
+<body
+    class="bg-dark-bg text-gray-300 font-sans selection:bg-neon-cyan/30 overflow-x-hidden bg-gradient-to-b from-[#05070A] via-[#0A111F] to-[#05070A]">
+    <!-- BEGIN: Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] flex items-center justify-center"
+        style="background: radial-gradient(circle at 50% 0%, #0f2744 0%, #0a1628 30%, #050a14 60%, #020408 100%);">
+        <div class="relative w-48 h-48 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border border-gray-700"></div>
+            <div class="absolute inset-0 rounded-full border-2 border-transparent border-t-neon-cyan animate-spin"
+                style="animation-duration: 2s;"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-transparent border-b-neon-purple animate-spin"
+                style="animation-duration: 3s; animation-direction: reverse;"></div>
+            <div class="z-10 text-4xl font-bold text-neon-cyan tracking-widest">MA</div>
+        </div>
+    </div>
+    <!-- END: Splash Screen -->
+    <!-- BEGIN: Navbar -->
+    <nav
+        class="fixed top-0 w-full z-50 backdrop-blur-md border-b border-gray-800 group-navbar shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+        <div class="nav-line top-0"></div>
+        <div class="nav-line bottom-0"></div>
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-xl font-bold">
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-purple">Muskan</span><span
+                    class="text-neon-cyan">.</span>
             </div>
-            <button class="md:hidden material-symbols-outlined text-gray-600">menu</button>
-        </nav>
-    </header>
-    <main class="hero-gradient overflow-x-hidden">
-        <!-- Hero Section -->
-        <section class="pt-32 pb-20 px-6 max-w-6xl mx-auto text-center md:text-left reveal" id="home">
-            <div
-                class="inline-block px-4 py-1.5 rounded-full bg-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-6">
-                Web Development Intern Seeker
+            <div class="hidden md:flex space-x-8 text-sm font-medium h-full items-center ">
+                <a class="hover:text-neon-cyan transition-colors" href="#home">Home</a>
+                <a class="hover:text-neon-cyan transition-colors" href="#about">About</a>
+                <a class="hover:text-neon-cyan transition-colors" href="#skills">Skills</a>
+                <a class="hover:text-neon-cyan transition-colors" href="#projects">Projects</a>
+                <a class="hover:text-neon-cyan transition-colors" href="#experience">Experience</a>
+                <a class="hover:text-neon-cyan transition-colors" href="#contact">Contact</a>
             </div>
-            <h1 class="text-5xl md:text-8xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-                Hi, I'm<br />
-                <span class="text-primary">Muskan Amin.</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-500 max-w-xl mb-12 leading-relaxed font-medium">
-                A final-year Computer Science student passionate about building clean, thoughtful web experiences.
-                Seeking to bring fresh energy and dedication to an internship.
-            </p>
-            <div class="flex flex-wrap justify-center md:justify-start gap-4 items-center">
-                <a class="px-8 py-3.5 bg-primary text-on-primary rounded-full font-bold text-sm hover:bg-primary-dim transition-all flex items-center gap-2"
-                    href="mailto:aaliamin117@gmail.com">
-                    <span class="material-symbols-outlined text-lg">mail</span> Let's Talk
-                </a>
-                <a class="px-8 py-3.5 bg-gray-100 text-gray-600 rounded-full font-bold text-sm hover:bg-gray-200 transition-all flex items-center gap-2"
-                    href="#projects">
-                    View Projects <span class="material-symbols-outlined text-lg">arrow_forward</span>
-                </a>
-                <a href="resume.pdf" target="_blank"
-                    class="px-8 py-3.5 bg-gray-100 text-gray-600 rounded-full font-bold text-sm hover:bg-gray-200 transition-all flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg">description</span>
-                    View Resume
-                </a>
+        </div>
+    </nav>
+    <!-- END: Navbar -->
+    <main>
+        <!-- BEGIN: Hero Section -->
+        <section class="min-h-screen flex flex-col items-center justify-center pt-20 px-6 text-center" id="home">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-neon-cyan/5 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-neon-purple/5 rounded-full blur-3xl"></div>
             </div>
-        </section>
-        <!-- About Section -->
-        <section class="py-24 px-6 max-w-4xl mx-auto text-center reveal" id="about">
-            <h2 class="text-3xl font-extrabold mb-12">About Me</h2>
-            <div class="space-y-6 text-gray-500 text-base leading-relaxed font-medium mb-16">
-                <p>My journey into web development started driven by curiosity and sustained by a genuine passion for
-                    creating things from scratch. As a final-year BS Computer Science student at Government College
-                    University Faisalabad (GCUF), I've spent the past two years immersing myself in code.</p>
-                <p>I am highly motivated to bridge the gap between academic theory and real-world application. I am
-                    currently seeking my first internship where I can learn from experienced developers, contribute
-                    meaningfully, and grow both technically and professionally.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-4">
-                        <span class="material-symbols-outlined text-primary">location_on</span>
-                    </div>
-                    <h3 class="font-bold text-sm mb-1">Location</h3>
-                    <p class="text-xs text-gray-400">Faisalabad, Pakistan</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-4">
-                        <span class="material-symbols-outlined text-primary">school</span>
-                    </div>
-                    <h3 class="font-bold text-sm mb-1">Education</h3>
-                    <p class="text-xs text-gray-400 text-center">BS Computer Science (8th Sem)</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center mb-4">
-                        <span class="material-symbols-outlined text-primary">code</span>
-                    </div>
-                    <h3 class="font-bold text-sm mb-1">Objective</h3>
-                    <p class="text-xs text-gray-400">Web Development Internship</p>
-                </div>
-            </div>
-        </section>
-        <!-- Technical Skills -->
-        <section class="py-24 px-6 max-w-5xl mx-auto reveal" id="skills">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-extrabold mb-4">Technical Skills</h2>
-                <p class="text-gray-400 font-medium">Tools and technologies I've worked with so far.</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <!-- HTML5 -->
+            <div class="relative z-10 hero-animate">
                 <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="HTML5" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB9xLBs7SzO-Pr2DTOc8YPhNoC0w6-oeMLIz6pixV5PSIe7x8wsOUOljyRZzjZuU2BQ1c927pDK4CuKEIEOUfnJPc-K-4TD9Q4LpEmO7DRq00CVwDsGp61vMPVS0H59T8pfzIP3Z9M3b3EL2xFRzrSuRhJvMK-9ZdHVj1iW6vWTldTrtAga5C59IujoUQM4shA7pW3k6XA0QTLq3GQz_epnNLnsUDBDFspSQU0sUyg23yseepEOvZnS-AVHOqF3knO1IMyrKMD1ww" />
-                    <h3 class="font-bold text-sm mb-1">HTML5</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Frontend</p>
+                    class="inline-block px-4 py-1 rounded-full border border-neon-cyan/30 text-[10px] uppercase tracking-wider text-neon-cyan mb-8">
+                    Welcome to my portfolio
                 </div>
-                <!-- CSS3 -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="CSS3" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuApxDT4Pxdd1pMTKHRgs9QiBFZ4KSbl9p7hPyJGcLG5JZ3Kk22uK2PLTaca9Ub1z8arsoHYTQnWPLFFbj8u-j_X7aCtW5kxInOtOSJZUYio9-QG7jHw1o6lRRd_wQWTtFzSmSiM1oxxGcZbgxXZn_9iJ4pO3aYT9RB5UhT7nPNKQxEqUHwr4Ei2hIdvBZHzI-4heTowONzlmowlaUZ-tRkTBnDPz4759_sIFVVS8SptoEZGClJmzESuMUAldL4-BmvBYSUBpjed9uM" />
-                    <h3 class="font-bold text-sm mb-1">CSS3</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Frontend</p>
-                </div>
-                <!-- JavaScript -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="JavaScript" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRDn4Ufxet1H5cp16jN9oIRi3t4vQhEUt-fKWr54Iqg2hEDvSzvHyoYpeqrBZRI1mHMCNs4liVqNRRzVkvisyzDpds1WeHDdIQHKulRatYpA4M7zVcMKJVqtyB1gFP1Ge3av1V3caI7EeoHLBI5QRIqfEg9hJL5DcG9YSdRmWmnVgSFoPFw8a8QE2SFdzqiWePpn9j8qrRCapLyIBTwfdr1C75xmLwfvixRmuk56ru-j0cu3KhbUAK_XrE1-Gbo5320WVDUHbP8lE" />
-                    <h3 class="font-bold text-sm mb-1">JavaScript</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Frontend</p>
-                </div>
-                <!-- Bootstrap -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="Bootstrap" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB80u5tRnM0FhBaoqPHaBiIglPryHSHiOqRZ_KK7GtE14rZATPZf10GvFE_15yPC8Q9XM48FwYZfY_EhjVnPtBsoSWq66lu2oA6S0seQgmpo47aphPvWI7_4PUapqELVkaX35N_icclkiCodnGZjXo1iPzOvTB0dc9TDVs-FICjxAJV3Lscq-734zLUguZTyuireJiUiwQs0O1L8TE7yCmV8cfyF69uvrPyVZ9G_chR_4x91pqZuPReunPXK7-BbthDl6ldt4LUcps" />
-                    <h3 class="font-bold text-sm mb-1">Bootstrap</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Frontend</p>
-                </div>
-                <!-- PHP (Basic) -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="PHP" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvMtmMCzGs0-JFKrx_Km6VgboqKXj7q_aKXCUgyMe6DEH7YGLWPJhDzpLQDCfidCp0hdzBx3_3UA_-w1iY_FPrqOW7iB9s1ZWZCbSzZTNM5jqVBmvl5MP-9gh5bVhxljQUEoSOuT5op1usier1Ci6c2UDELLDEPUDrPrwQknoSYLtuoFUarrR6cKtiI7HaRTnlYFQTibEc7Pqa2SOKi5UdtK52Z_swMZANgWs3PBMZYtADpm2x5uTW3HVidkOeKvuRCB7458MkFvo" />
-                    <h3 class="font-bold text-sm mb-1">PHP (Basic)</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Backend</p>
-                </div>
-                <!-- Python (Basic) -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="Python" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAM1A9W4-AP5Ma5fIrcrTIeg3N4F8eAsW7Lp6P41foJnQiWM52Ztf3C5YYQWGKT_YkM0sZCdloo4m2EFFkRWxLrbtX_j7FB5kvZ8zMNQbaGypIO71DqM_6GBARllrdh_iyrM1OppSzKINPOxNyzhEZ9bq-39owQcMREd5bCICn_fiungGSbvJackzZTmd6sgQZfUwpF-UXHIU2yQOEF0dcngB74y7Qs3Hl6Bd7V67XFMzU8elNY9iXPnPIxP5UD_GHb9cZXNemFm8" />
-                    <h3 class="font-bold text-sm mb-1">Python (Basic)</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Backend</p>
-                </div>
-                <!-- VS Code -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="VS Code" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQYW95CGyAtQ-XvObUBTOOhy0IMfTiENujSydrHnCebHNAYB1X_3EiOaCJpiCAjXRSDmIFAKgpXouzrHk6wTdxgb5EmYO4W5qAu5Banmop7Yl3shhw8lcP0X8nzpAaxXfHfb-JuCELfq6_UIVAaNuy1YEJfLtsBfw6gDajROF65a_Lmt5HWxGZ9Pi17qgtMXkvsDaemHTjyvMi0tfAcSFAgQxa-cTRW_MXbkcjAynkQIUV6Qvaw01t9YAZjPpJ3bvWc3f2SEuIewQ" />
-                    <h3 class="font-bold text-sm mb-1">VS Code</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Tools</p>
-                </div>
-                <!-- Git -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="Git" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCU4FPLxohM7xxJFJAMu-QzqG8u-XBpbr7_b40LScB548gyrxuouPDDBIfFun5dBr5CoiXNcuyLEOnx59uS4d7KlGHWa64Xq0heTKJR4Oi16eKWLoJ759Vfmz3Ok_vbi0ClUzpDu7The4IyckEVEChXYSEJCxvqAROnXjbwgYyd596SVdeTd_u8lrWm4sILdIHoRCvQU4M2zbfxCzHWr7DsqH7ttFBNrSiGVM0TFsERL01adV5eHyOb2SBhZhpe6-ZQDbQhnVB1Dg" />
-                    <h3 class="font-bold text-sm mb-1">Git</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Tools</p>
-                </div>
-                <!-- Figma -->
-                <div
-                    class="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center transition-all text-center hover:border-primary/20">
-                    <img alt="Figma" class="w-12 h-12 mb-6 object-contain"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtD44BJENkLLnxNJv8G-gVnHwe4RqA-po0ftifBtPtZsuPpSXtRq_XoHm97rFyScabcS3SpJowHXw6xbYkX6fciZS8Fc9QL-rB2J6cfVAysNMNKKwygT6_3m4e24vOfjfDjqCxd9njFCSLJJMbImTbzUkZnyRvtzk379zIsm2s74Y-A1XdUUGIC9338qeq_plj3yBRVLSKwCtbxz_NJZIWRPMhKH2SQSzOx3mNgcKJ-mo9eXaifEHeoKrY6jw8O2Bm_22EqyIegbo" />
-                    <h3 class="font-bold text-sm mb-1">Figma</h3>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Tools</p>
-                </div>
-            </div>
-        </section>
-        <!-- Development Projects -->
-        <section class="py-24 px-6 max-w-6xl mx-auto reveal" id="projects">
-            <div class="mb-16">
-                <h2 class="text-3xl font-extrabold mb-4">Development Projects</h2>
-                <p class="text-gray-400 font-medium">A selection of my coding exercises and practical implementations.
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">
+                    Hi, I'm <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-cyan text-glow">Muskan
+                        Amin</span>
+                </h1>
+                <p class="text-2xl md:text-3xl font-light mb-12">
+                    <span class="text-gray-400">I am a</span> <span class="text-white font-semibold hero-text-instant"
+                        id="hero-dynamic-text">Python Learner</span>
                 </p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
-                    <div class="p-8 bg-gray-50/50">
-                        <span class="material-symbols-outlined text-primary mb-6">code</span>
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">JavaScript Dynamic Elements</h3>
-                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">Interactive web elements utilizing alerts,
-                            form validation, and DOM manipulation to create a seamless user experience.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">HTML</span>
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">CSS</span>
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
-                    <div class="p-8 bg-gray-50/50">
-                        <span class="material-symbols-outlined text-primary mb-6">devices</span>
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Responsive Webpage</h3>
-                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">A fully responsive layout ensuring optimal
-                            viewing across mobile, tablet, and desktop devices.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">Bootstrap</span>
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">CSS</span>
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">HTML</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
-                    <div class="p-8 bg-gray-50/50">
-                        <span class="material-symbols-outlined text-primary mb-6">database</span>
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">PHP Form Handling</h3>
-                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">Server-side processing demonstrating basic
-                            data collection and response management.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">PHP</span>
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">HTML</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
-                    <div class="p-8 bg-gray-50/50">
-                        <span class="material-symbols-outlined text-primary mb-6">terminal</span>
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Python Logic Exercises</h3>
-                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">A collection of beginner programs focused
-                            on basic algorithms, logic building, and problem solving.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">Python</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
-                    <div class="p-8 bg-gray-50/50">
-                        <span class="material-symbols-outlined text-primary mb-6">web</span>
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Clean Static Website</h3>
-                        <p class="text-sm text-gray-500 mb-8 leading-relaxed">A professional, high-performance static
-                            website built with modern HTML and CSS practices.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">HTML</span>
-                            <span
-                                class="px-3 py-1 bg-white border border-gray-100 rounded text-[10px] font-bold text-gray-400 uppercase">CSS</span>
-                        </div>
-                    </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a class="bg-[#00D2FF] text-black px-8 py-2.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-[0_0_20px_rgba(0,210,255,0.4)]"
+                        href="#projects">
+                        View My Work <span class="text-base">→</span>
+                    </a>
+                    <a class="border border-[#00D2FF] text-white px-8 py-2.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#00D2FF]/10 transition-all"
+                        href="#contact">
+                        Contact Me <span class="opacity-70 text-base">✉</span>
+                    </a>
+                    <a class="border border-[#00D2FF] text-white px-8 py-2.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#00D2FF]/10 transition-all"
+                        href="./resume.pdf">
+                        Resume <span class="opacity-70 text-base">✉</span>
+                    </a>
                 </div>
             </div>
         </section>
-        <!-- UI/UX & Figma Design -->
-        <section class="py-24 px-6 max-w-6xl mx-auto reveal" id="uiux">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-extrabold mb-4">UI/UX &amp; Figma Design</h2>
-                <p class="text-gray-400 font-medium max-w-2xl mx-auto">Understanding the user experience is crucial to
-                    writing good frontend code. Here are some interface designs I've created.</p>
+        <!-- END: Hero Section -->
+        <!-- BEGIN: About Me -->
+        <section class="py-24 max-w-7xl mx-auto px-6 overflow-hidden" id="about">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-white inline-block border-b-4 border-neon-cyan pb-2">About Me</h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Project 1 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center slide-left">
+                    <div
+                        class="relative w-64 h-64 flex items-center justify-center rounded-full border-4 border-neon-cyan/20">
+                        <div class="absolute inset-2 rounded-full border border-neon-purple/40"></div>
+                        <span class="text-6xl font-bold text-white">MA</span>
+                    </div>
+                </div>
                 <div
-                    class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col transition-transform hover:scale-[1.01]">
-                    <div class="p-12 bg-orange-50/30 flex justify-center items-center h-56">
-                        <span class="material-symbols-outlined text-orange-400 text-5xl">smartphone</span>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-xl font-bold mb-2">Food Delivery App</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed">Full-flow design including order tracking
-                            screens, dynamic menu layouts, and a streamlined cart experience.</p>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div
-                    class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col transition-transform hover:scale-[1.01]">
-                    <div class="p-12 bg-blue-50/30 flex justify-center items-center h-56">
-                        <span class="material-symbols-outlined text-blue-400 text-5xl">shopping_bag</span>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-xl font-bold mb-2">E-commerce Platform</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed">Clean product listing interfaces, detailed
-                            product views, and an intuitive multi-step checkout flow.</p>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div
-                    class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col transition-transform hover:scale-[1.01]">
-                    <div class="p-12 bg-purple-50/30 flex justify-center items-center h-56">
-                        <span class="material-symbols-outlined text-primary text-5xl">dashboard</span>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-xl font-bold mb-2">SaaS Dashboard</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed">A comprehensive data visualization dashboard
-                            focused on user analytics and administrative control panels.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Journey & Learning -->
-        <section class="py-24 px-6 max-w-4xl mx-auto reveal" id="journey">
-            <h2 class="text-3xl font-extrabold mb-16 text-center">Journey &amp; Learning</h2>
-            <div class="relative pl-8 border-l border-primary/20 space-y-12">
-                <!-- Journey Card -->
-                <div class="relative">
-                    <div class="absolute -left-[38px] top-0 w-3 h-3 rounded-full bg-primary ring-4 ring-primary/10">
-                    </div>
-                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
-                        <div
-                            class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider mb-4">
-                            <span class="material-symbols-outlined text-sm">menu_book</span> Self-Taught &amp; Academic
-                            Integration
-                        </div>
-                        <h3 class="text-xl font-bold mb-4">Web Development Journey</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed mb-6 font-medium">
-                            Over the past 2 years, I've cultivated my skills through a mix of university coursework,
-                            extensive online resources, and dedicated YouTube tutorials. This self-driven approach has
-                            taught me how to learn new technologies rapidly and debug independently.
-                        </p>
-                        <div class="flex gap-2">
-                            <span
-                                class="px-3 py-1 bg-gray-50 rounded text-[9px] font-bold text-gray-400 uppercase">Continuous
-                                Learning</span>
-                            <span
-                                class="px-3 py-1 bg-gray-50 rounded text-[9px] font-bold text-gray-400 uppercase">Self-Motivation</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Languages Card -->
-                <div class="relative">
-                    <div class="absolute -left-[38px] top-0 w-3 h-3 rounded-full bg-gray-200 ring-4 ring-gray-100">
-                    </div>
-                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
-                        <h3 class="text-xl font-bold mb-6">Languages</h3>
-                        <div class="space-y-4">
-                            <div class="flex justify-between items-center">
-                                <span class="font-semibold text-gray-800">Urdu</span>
-                                <span
-                                    class="px-3 py-1 bg-gray-50 rounded-full text-[10px] font-bold text-gray-400 uppercase">Fluent
-                                    / Native</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="font-semibold text-gray-800">English</span>
-                                <span
-                                    class="px-3 py-1 bg-gray-50 rounded-full text-[10px] font-bold text-gray-400 uppercase">Basic
-                                    - Intermediate</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Footer / Contact -->
-        <section class="py-24 px-6 max-w-4xl mx-auto reveal" id="contact">
-            <div
-                class="bg-white rounded-[2.5rem] border border-gray-100 shadow-xl p-12 md:p-20 text-center relative overflow-hidden">
-                <div class="relative z-10">
-                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mx-auto mb-10">
-                        <span class="material-symbols-outlined text-primary text-3xl">send</span>
-                    </div>
-                    <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">Let's build something together.
-                    </h2>
-                    <p class="text-gray-400 text-base font-medium max-w-md mx-auto mb-12">
-                        I am actively seeking an internship opportunity to apply my skills, learn from a professional
-                        team, and grow as a developer.
+                    class="bg-card-bg p-8 rounded-xl border border-gray-800/50 glow-hover slide-right backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold text-neon-cyan mb-4">Creative Developer</h3>
+                    <p class="mb-4 leading-relaxed">
+                        I am a motivated final-year Computer Science student at Government College University Faisalabad
+                        (GCUF). My journey into web development started with a curiosity for how things work on the
+                        internet, and it has evolved into a passion for building interactive, responsive, and beautiful
+                        user interfaces.
                     </p>
-                    <div class="flex flex-col md:flex-row justify-center items-center gap-4">
-                        <a class="w-full md:w-auto px-10 py-4 bg-primary text-on-primary rounded-2xl font-bold text-sm hover:bg-primary-dim transition-all flex items-center justify-center gap-2"
-                            href="mailto:aaliamin117@gmail.com">
-                            <span class="material-symbols-outlined text-lg">mail</span> Email Me
-                        </a>
-                        <a class="w-full md:w-auto px-10 py-4 bg-white border border-gray-100 text-gray-600 rounded-2xl font-bold text-sm hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
-                            href="https://www.linkedin.com/in/muskan-amin-391824363/" target="_blank">
-                            <span class="material-symbols-outlined text-lg">link</span> LinkedIn
-                        </a>
-                        <a class="w-full md:w-auto px-10 py-4 bg-white border border-gray-100 text-gray-600 rounded-2xl font-bold text-sm hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
-                            href="https://github.com/muskan20-creator" target="_blank">
-                            <span class="material-symbols-outlined text-lg">code</span> GitHub
-                        </a>
-                    </div>
+                    <p class="mb-4 leading-relaxed">
+                        As a self-taught web developer, I am constantly learning and exploring new technologies. I enjoy
+                        crafting digital experiences using HTML, CSS, Bootstrap, and JavaScript, while also expanding my
+                        backend knowledge with PHP and Python.
+                    </p>
+                    <p class="leading-relaxed">
+                        I am eager to contribute to real-world projects, secure internships, and gain practical
+                        experience to further enhance my technical skills.
+                    </p>
                 </div>
-                <div
-                    class="mt-20 pt-10 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center text-[10px] font-bold text-gray-300 uppercase tracking-widest gap-6">
-                    <p>© 2026 Muskan Amin. Crafted with care.</p>
-                    <div class="flex gap-8">
-                        <a class="hover:text-primary transition-colors lowercase"
-                            href="mailto:aaliamin117@gmail.com">aaliamin117@gmail.com</a>
-                        <a class="hover:text-primary transition-colors" href="https://github.com/muskan20-creator"
-                            target="_blank">GitHub</a>
-                        <span>Faisalabad, Pakistan</span>
+            </div>
+        </section>
+        <!-- END: About Me -->
+        <!-- BEGIN: Technical Skills -->
+        <section class="py-24 bg-black/20" id="skills">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl font-bold text-white inline-block border-b-4 border-neon-cyan pb-2">Technical
+                        Skills</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 reveal">
+                    <!-- Skill Items -->
+                    <div class="bg-card-bg/40 p-5 rounded-lg border border-gray-800/50 glow-hover"
+                        data-purpose="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="flex items-center gap-2 font-semibold text-white">HTML</span>
+                            <span class="text-neon-cyan font-bold">90%</span>
+                        </div>
+                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple progress-bar"
+                                data-target="90%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-card-bg/40 p-5 rounded-lg border border-gray-800/50 glow-hover"
+                        data-purpose="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="flex items-center gap-2 font-semibold text-white">CSS</span>
+                            <span class="text-neon-cyan font-bold">85%</span>
+                        </div>
+                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple progress-bar"
+                                data-target="85%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-card-bg/40 p-5 rounded-lg border border-gray-800/50 glow-hover"
+                        data-purpose="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="flex items-center gap-2 font-semibold text-white">Bootstrap</span>
+                            <span class="text-neon-cyan font-bold">80%</span>
+                        </div>
+                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple progress-bar"
+                                data-target="80%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-card-bg/40 p-5 rounded-lg border border-gray-800/50 glow-hover"
+                        data-purpose="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="flex items-center gap-2 font-semibold text-white">JavaScript</span>
+                            <span class="text-neon-cyan font-bold">60%</span>
+                        </div>
+                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple progress-bar"
+                                data-target="60%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-card-bg/40 p-5 rounded-lg border border-gray-800/50 glow-hover"
+                        data-purpose="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="flex items-center gap-2 font-semibold text-white">PHP</span>
+                            <span class="text-neon-cyan font-bold">40%</span>
+                        </div>
+                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple progress-bar"
+                                data-target="40%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-card-bg/40 p-5 rounded-lg border border-gray-800/50 glow-hover"
+                        data-purpose="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="flex items-center gap-2 font-semibold text-white">Python</span>
+                            <span class="text-neon-cyan font-bold">45%</span>
+                        </div>
+                        <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-neon-cyan to-neon-purple progress-bar"
+                                data-target="45%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+        <!-- END: Technical Skills -->
+        <!-- BEGIN: My Projects -->
+        <section class="py-24 max-w-7xl mx-auto px-6" id="projects">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-white inline-block border-b-4 border-neon-cyan pb-2 mb-8">My Projects
+                </h2>
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button
+                        class="px-6 py-1.5 bg-neon-cyan text-black rounded-md text-sm font-bold shadow-[0_0_10px_rgba(0,210,255,0.3)]">All</button>
+                    <button
+                        class="px-6 py-1.5 border border-gray-700 rounded-md text-sm hover:border-neon-cyan transition-colors">Web</button>
+                    <button
+                        class="px-6 py-1.5 border border-gray-700 rounded-md text-sm hover:border-neon-cyan transition-colors">PHP</button>
+                    <button
+                        class="px-6 py-1.5 border border-gray-700 rounded-md text-sm hover:border-neon-cyan transition-colors">Python</button>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                <!-- Project Cards -->
+                <div
+                    class="bg-card-bg border border-gray-800 p-6 rounded-xl glow-hover transition-all flex flex-col h-full">
+                    <h4 class="text-xl font-bold text-white mb-3">JavaScript Dynamic Elements</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Built interactive scripts including alert boxes and
+                        form validation to enhance user experience.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">HTML</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">CSS</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">JavaScript</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-gray-400">
+                        <a class="hover:text-neon-cyan transition-colors" href="#">View Details</a>
+                        <span class="opacity-50 text-base">🔗</span>
+                    </div>
+                </div>
+                <div
+                    class="bg-card-bg border border-gray-800 p-6 rounded-xl glow-hover transition-all flex flex-col h-full">
+                    <h4 class="text-xl font-bold text-white mb-3">Responsive Webpage</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Designed a fully responsive landing page adapting to
+                        various screen sizes seamlessly.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">HTML</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">CSS</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">Bootstrap</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-gray-400">
+                        <a class="hover:text-neon-cyan transition-colors" href="#">View Details</a>
+                        <span class="opacity-50 text-base">🔗</span>
+                    </div>
+                </div>
+                <div
+                    class="bg-card-bg border border-gray-800 p-6 rounded-xl glow-hover transition-all flex flex-col h-full">
+                    <h4 class="text-xl font-bold text-white mb-3">Static Website</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Developed a structured multi-page website showcasing
+                        proficiency in semantic markup.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">HTML</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">CSS</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-gray-400">
+                        <a class="hover:text-neon-cyan transition-colors" href="#">View Details</a>
+                        <span class="opacity-50 text-base">🔗</span>
+                    </div>
+                </div>
+                <div
+                    class="bg-card-bg border border-gray-800 p-6 rounded-xl glow-hover transition-all flex flex-col h-full">
+                    <h4 class="text-xl font-bold text-white mb-3">PHP Form Handling</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Created a project to process, validate, and display
+                        user input securely on the server side.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">HTML</span>
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">PHP</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-gray-400">
+                        <a class="hover:text-neon-cyan transition-colors" href="#">View Details</a>
+                        <span class="opacity-50 text-base">🔗</span>
+                    </div>
+                </div>
+                <div
+                    class="bg-card-bg border border-gray-800 p-6 rounded-xl glow-hover transition-all flex flex-col h-full">
+                    <h4 class="text-xl font-bold text-white mb-3">Python Math Solver</h4>
+                    <p class="text-sm text-gray-400 mb-6 flex-grow">Wrote beginner-level scripts to solve complex
+                        mathematical problems and automate calculations.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-purple-900/30 text-purple-400 rounded">Python</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-gray-400">
+                        <a class="hover:text-neon-cyan transition-colors" href="#">View Details</a>
+                        <span class="opacity-50 text-base">🔗</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: My Projects -->
+        <!-- BEGIN: Experience & Education -->
+        <section class="py-24 bg-black/20" id="experience">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl font-bold text-white inline-block border-b-4 border-neon-cyan pb-2">Experience
+                        &amp; Education</h2>
+                </div>
+                <div class="space-y-12 w-full max-w-3xl border-l-2 border-neon-cyan/30 pl-8 ml-4 relative reveal">
+                    <!-- Timeline Item 1 -->
+                    <div class="relative group">
+                        <div
+                            class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-neon-cyan ring-4 ring-dark-bg group-hover:scale-125 transition-transform">
+                        </div>
+                        <div class="bg-card-bg border border-gray-800 p-8 rounded-xl glow-hover">
+                            <div
+                                class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                                <h3 class="text-xl font-bold text-white">BSCS (8th Semester)</h3>
+                                <span
+                                    class="text-xs text-purple-400 px-3 py-1 bg-purple-900/20 rounded-full border border-purple-900/50">2021
+                                    - Present</span>
+                            </div>
+                            <p class="text-neon-cyan text-sm mb-4">Government College University Faisalabad (GCUF)</p>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 2 -->
+                    <div class="relative group slide-in-left">
+                        <div
+                            class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-neon-cyan ring-4 ring-dark-bg group-hover:scale-125 transition-transform">
+                        </div>
+                        <div class="bg-card-bg border border-gray-800 p-8 rounded-xl glow-hover">
+                            <div
+                                class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                                <h3 class="text-xl font-bold text-white">Web Development Learner</h3>
+                                <span
+                                    class="text-xs text-purple-400 px-3 py-1 bg-purple-900/20 rounded-full border border-purple-900/50">Ongoing</span>
+                            </div>
+                            <p class="text-neon-cyan text-sm mb-4">Self-Learning</p>
+                            <p class="text-gray-400 text-sm leading-relaxed">Practicing HTML, CSS, Bootstrap, mastering
+                                JavaScript fundamentals, learning backend concepts using PHP, and studying Python.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: Experience & Education -->
+        <!-- BEGIN: Get In Touch -->
+        <section class="py-24 max-w-7xl mx-auto px-6" id="contact">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-white inline-block border-b-4 border-neon-cyan pb-2">Get In Touch
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8 slide-left">
+                    <h3 class="text-3xl font-bold text-white">Let's Talk</h3>
+                    <p class="text-gray-400">I'm currently seeking internships and junior web developer positions. If
+                        you have an opportunity or just want to say hi, my inbox is always open!</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan">
+                                ✉
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Email Me</p>
+                                <a class="text-white hover:text-neon-cyan transition-colors font-medium"
+                                    href="aaliamin117@gmail.com">aaliamin117@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-neon-purple/10 border border-neon-purple/30 flex items-center justify-center text-neon-purple font-bold">
+                                in
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Connect with me</p>
+                                <a class="text-white hover:text-neon-purple transition-colors font-medium"
+                                    href="https://www.linkedin.com/in/muskan-amin-391824363/">LinkedIn Profile</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan font-bold">
+                                git
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Connect with me</p>
+                                <a class="text-white hover:text-neon-cyan transition-colors font-medium"
+                                    href="https://github.com/muskan20-creator">GitHub Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-card-bg border border-gray-800 p-8 rounded-xl glow-hover slide-right">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-2">Name</label>
+                            <input
+                                class="w-full bg-[#05070A] border-gray-800 rounded-lg focus:ring-[#00D2FF] focus:border-[#00D2FF] text-white placeholder-gray-600 transition-all py-3 px-4"
+                                placeholder="Your Name" type="text" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-2">Email</label>
+                            <input
+                                class="w-full bg-[#05070A] border-gray-800 rounded-lg focus:ring-[#00D2FF] focus:border-[#00D2FF] text-white placeholder-gray-600 transition-all py-3 px-4"
+                                placeholder="Your Email" type="email" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-2">Message</label>
+                            <textarea
+                                class="w-full bg-[#05070A] border-gray-800 rounded-lg focus:ring-[#00D2FF] focus:border-[#00D2FF] text-white placeholder-gray-600 transition-all py-3 px-4"
+                                placeholder="How can I help you?" rows="4"></textarea>
+                        </div>
+                        <button
+                            class="w-full bg-gradient-to-r from-[#00D2FF] to-[#A855F7] text-black font-bold py-3.5 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-[0_0_15px_rgba(0,210,255,0.3)]"
+                            type="button">
+                            Send Message <span class="text-lg">✈</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- END: Get In Touch -->
     </main>
-    <script>
-        // Intersection Observer for Entrance Animations
-        const observerOptions = {
-            threshold: 0.1
-        };
+    <!-- BEGIN: Footer -->
+    <footer class="py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <h4 class="text-xl font-bold text-neon-purple">Muskan Amin</h4>
+                <p class="text-xs text-gray-500">Creative Developer &amp; CS Student</p>
+            </div>
+            <div class="flex gap-6 items-center">
+                <a class="text-gray-400 hover:text-neon-cyan transition-colors text-xl font-bold"
+                    href="https://www.linkedin.com/in/muskan-amin-391824363/">in</a>
+                <a class="text-gray-400 hover:text-neon-cyan transition-colors text-xl"
+                    href="aaliamin117@gamil.com">✉</a>
+                    <a class="text-gray-400 hover:text-neon-cyan transition-colors text-xl"
+                    href="https://github.com/muskan20-creator">GitHub</a>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-[10px] text-gray-500">Made with ❤️ by Muskan Amin</p>
+                <p class="text-[10px] text-gray-500">© 2026. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Footer -->
+    <script data-purpose="hero-transition">
+        const phrases = [
+            "Python Learner",
+            "CS Student",
+            "Creative Developer",
+            "HTML & CSS Lover",
+            "Web Design Enthusiast"
+        ];
+        let i = 0;
+        const dynamicText = document.getElementById("hero-dynamic-text");
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+        function changeText() {
+            dynamicText.style.opacity = 0;
+            setTimeout(() => {
+                i = (i + 1) % phrases.length;
+                dynamicText.textContent = phrases[i];
+                dynamicText.style.opacity = 1;
+            }, 300);
+        }
+
+        setTimeout(() => {
+            setInterval(changeText, 2500);
+        }, 1000);
+    </script>
+    <script data-purpose="scroll-animations">
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal, .slide-left, .slide-right, .slide-in-left");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 120;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+
+                    // Animate progress bars if inside skills section
+                    if (reveals[i].id === 'skills' || reveals[i].contains(document.querySelector('.progress-bar'))) {
+                        const bars = reveals[i].querySelectorAll('.progress-bar');
+                        bars.forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-target');
+                        });
+                    }
                 }
-            });
-        }, observerOptions);
+            }
+        }
 
-        document.querySelectorAll('.reveal').forEach((el) => {
-            observer.observe(el);
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load in case elements are already visible
+        window.addEventListener("load", () => {
+            setTimeout(reveal, 3100);
         });
+    </script>
+    <script data-purpose="splash-handling">
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.style.display = 'none';
 
-        // Mobile Menu Toggle (Basic)
-        const menuBtn = document.querySelector('button.md\\:hidden');
-        menuBtn?.addEventListener('click', () => {
-            // Toggle menu logic could go here
+                    // Trigger hero section animation after splash screen is gone
+                    const heroContent = document.querySelector('.hero-animate');
+                    if (heroContent) {
+                        heroContent.classList.add('active');
+                    }
+                }
+            }, 3000);
         });
     </script>
 </body>
